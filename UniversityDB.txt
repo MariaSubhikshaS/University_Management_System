@@ -1,0 +1,1182 @@
+mysql> CREATE DATABASE UniversityDB;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> USE UniversityDB;
+Database changed
+mysql> CREATE TABLE Students(
+    ->          StudentID INT PRIMARY KEY,
+    ->          Name VARCHAR(50),
+    ->          Age INT,
+    ->          Major VARCHAR(50));
+Query OK, 0 rows affected (0.04 sec)
+
+mysql> DESC Students;
++-----------+-------------+------+-----+---------+-------+
+| Field     | Type        | Null | Key | Default | Extra |
++-----------+-------------+------+-----+---------+-------+
+| StudentID | int         | NO   | PRI | NULL    |       |
+| Name      | varchar(50) | YES  |     | NULL    |       |
+| Age       | int         | YES  |     | NULL    |       |
+| Major     | varchar(50) | YES  |     | NULL    |       |
++-----------+-------------+------+-----+---------+-------+
+4 rows in set (0.01 sec)
+
+mysql> CREATE TABLE Courses(
+    ->          CourseID INT PRIMARY KEY,
+    ->          CourseName VARCHAR(50),
+    ->          Credits INT );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> DESC Courses;
++------------+-------------+------+-----+---------+-------+
+| Field      | Type        | Null | Key | Default | Extra |
++------------+-------------+------+-----+---------+-------+
+| CourseID   | int         | NO   | PRI | NULL    |       |
+| CourseName | varchar(50) | YES  |     | NULL    |       |
+| Credits    | int         | YES  |     | NULL    |       |
++------------+-------------+------+-----+---------+-------+
+3 rows in set (0.00 sec)
+
+mysql> CREATE TABLE Enrollments(
+    ->          EnrollmentID INT PRIMARY KEY,
+    ->          StudentID INT,
+    ->          CourseID INT,
+    ->          Grade CHAR(2),
+    ->          FOREIGN KEY (StudentID) REFERENCES Students(StudentID),
+    ->          FOREIGN KEY (CourseID) REFERENCES Courses(CourseID)
+    ->     );
+Query OK, 0 rows affected (0.07 sec)
+
+mysql> DESC Enrollments;
++--------------+---------+------+-----+---------+-------+
+| Field        | Type    | Null | Key | Default | Extra |
++--------------+---------+------+-----+---------+-------+
+| EnrollmentID | int     | NO   | PRI | NULL    |       |
+| StudentID    | int     | YES  | MUL | NULL    |       |
+| CourseID     | int     | YES  | MUL | NULL    |       |
+| Grade        | char(2) | YES  |     | NULL    |       |
++--------------+---------+------+-----+---------+-------+
+4 rows in set (0.00 sec)
+
+mysql> CREATE TABLE Departments(
+    ->          DeptID INT PRIMARY KEY,
+    ->          DeptName VARCHAR(50)
+    ->      );
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> DESC Departments;
++----------+-------------+------+-----+---------+-------+
+| Field    | Type        | Null | Key | Default | Extra |
++----------+-------------+------+-----+---------+-------+
+| DeptID   | int         | NO   | PRI | NULL    |       |
+| DeptName | varchar(50) | YES  |     | NULL    |       |
++----------+-------------+------+-----+---------+-------+
+2 rows in set (0.00 sec)
+
+mysql>  ALTER TABLE Students ADD Email VARCHAR(100);
+Query OK, 0 rows affected (0.12 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> DESC Students;
++-----------+--------------+------+-----+---------+-------+
+| Field     | Type         | Null | Key | Default | Extra |
++-----------+--------------+------+-----+---------+-------+
+| StudentID | int          | NO   | PRI | NULL    |       |
+| Name      | varchar(50)  | YES  |     | NULL    |       |
+| Age       | int          | YES  |     | NULL    |       |
+| Major     | varchar(50)  | YES  |     | NULL    |       |
+| Email     | varchar(100) | YES  |     | NULL    |       |
++-----------+--------------+------+-----+---------+-------+
+5 rows in set (0.00 sec)
+
+mysql> DROP TABLE Departments;
+Query OK, 0 rows affected (0.03 sec)
+
+mysql> SHOW TABLES;
++------------------------+
+| Tables_in_universitydb |
++------------------------+
+| courses                |
+| enrollments            |
+| students               |
++------------------------+
+3 rows in set (0.00 sec)
+
+mysql> INSERT INTO Students (StudentID, Name, Age, Major) VALUES (1, 'Alice', 20, 'Computer Science'),(2, 'Bob', 25, 'DS'),(3, 'Millie', 17, 'EC');
+Query OK, 3 rows affected (0.01 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM Students;
++-----------+--------+------+------------------+-------+
+| StudentID | Name   | Age  | Major            | Email |
++-----------+--------+------+------------------+-------+
+|         1 | Alice  |   20 | Computer Science | NULL  |
+|         2 | Bob    |   25 | DS               | NULL  |
+|         3 | Millie |   17 | EC               | NULL  |
++-----------+--------+------+------------------+-------+
+3 rows in set (0.00 sec)
+
+mysql>  UPDATE Students SET Major = 'Data Science' WHERE StudentID =
+    -> 1;
+Query OK, 1 row affected (0.01 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> SELECT * FROM Students;
++-----------+--------+------+--------------+-------+
+| StudentID | Name   | Age  | Major        | Email |
++-----------+--------+------+--------------+-------+
+|         1 | Alice  |   20 | Data Science | NULL  |
+|         2 | Bob    |   25 | DS           | NULL  |
+|         3 | Millie |   17 | EC           | NULL  |
++-----------+--------+------+--------------+-------+
+3 rows in set (0.00 sec)
+
+mysql>  DELETE FROM Students WHERE Age < 18;
+Query OK, 1 row affected (0.01 sec)
+
+mysql> SELECT * FROM Students;
++-----------+-------+------+--------------+-------+
+| StudentID | Name  | Age  | Major        | Email |
++-----------+-------+------+--------------+-------+
+|         1 | Alice |   20 | Data Science | NULL  |
+|         2 | Bob   |   25 | DS           | NULL  |
++-----------+-------+------+--------------+-------+
+2 rows in set (0.00 sec)
+
+mysql>  INSERT INTO Students (StudentID, Name, Age, Major) VALUES  (3, 'Millie', 17, 'EC'),
+    ->      (4, 'John', 22, 'Computer Science'),
+    ->      (5, 'Sita', 19, 'Data Science'),
+    ->      (6, 'Arjun', 23, 'Computer Science'),
+    ->      (7, 'Priya', 21, 'Electronics'),
+    ->      (8, 'David', 20, 'Data Science'),
+    ->      (9, 'Kiran', 22, 'Data Science'),
+    ->      (10, 'Anjali', 23, 'Data Science'),
+    ->      (11, 'Rahul', 21, 'Data Science'),
+    ->      (12, 'Meera', 20, 'Data Science'),
+    ->      (21, 'Sam', 18, 'CS');
+Query OK, 11 rows affected (0.01 sec)
+Records: 11  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM Students;
++-----------+--------+------+------------------+-------+
+| StudentID | Name   | Age  | Major            | Email |
++-----------+--------+------+------------------+-------+
+|         1 | Alice  |   20 | Data Science     | NULL  |
+|         2 | Bob    |   25 | DS               | NULL  |
+|         3 | Millie |   17 | EC               | NULL  |
+|         4 | John   |   22 | Computer Science | NULL  |
+|         5 | Sita   |   19 | Data Science     | NULL  |
+|         6 | Arjun  |   23 | Computer Science | NULL  |
+|         7 | Priya  |   21 | Electronics      | NULL  |
+|         8 | David  |   20 | Data Science     | NULL  |
+|         9 | Kiran  |   22 | Data Science     | NULL  |
+|        10 | Anjali |   23 | Data Science     | NULL  |
+|        11 | Rahul  |   21 | Data Science     | NULL  |
+|        12 | Meera  |   20 | Data Science     | NULL  |
+|        21 | Sam    |   18 | CS               | NULL  |
++-----------+--------+------+------------------+-------+
+13 rows in set (0.00 sec)
+
+mysql> INSERT INTO Courses (CourseID, CourseName, Credits) VALUES
+    -> (101, 'Database Systems', 4),
+    -> (102, 'Machine Learning', 3),
+    -> (103, 'Algorithms', 4),
+    -> (104, 'Electronics Basics', 3),
+    -> (105, 'Statistics', 3);
+Query OK, 5 rows affected (0.01 sec)
+Records: 5  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM Courses;
++----------+--------------------+---------+
+| CourseID | CourseName         | Credits |
++----------+--------------------+---------+
+|      101 | Database Systems   |       4 |
+|      102 | Machine Learning   |       3 |
+|      103 | Algorithms         |       4 |
+|      104 | Electronics Basics |       3 |
+|      105 | Statistics         |       3 |
++----------+--------------------+---------+
+5 rows in set (0.00 sec)
+
+mysql> INSERT INTO Enrollments (EnrollmentID, StudentID, CourseID,
+    -> Grade) VALUES (1, 1, 101, 'A'),
+    -> (2, 2, 102, 'B'),
+    -> (3, 3, 104, 'C'),
+    -> (4, 4, 101, 'B'),
+    -> (5, 5, 102, 'A'),
+    -> (6, 6, 103, 'B'),
+    -> (7, 7, 104, 'A'),
+    -> (8, 8, 105, 'B'),
+    -> (9, 9, 101, 'A'),
+    -> (10, 10, 102, 'C');
+Query OK, 10 rows affected (0.01 sec)
+Records: 10  Duplicates: 0  Warnings: 0
+
+mysql> SELECT * FROM Enrollments;
++--------------+-----------+----------+-------+
+| EnrollmentID | StudentID | CourseID | Grade |
++--------------+-----------+----------+-------+
+|            1 |         1 |      101 | A     |
+|            2 |         2 |      102 | B     |
+|            3 |         3 |      104 | C     |
+|            4 |         4 |      101 | B     |
+|            5 |         5 |      102 | A     |
+|            6 |         6 |      103 | B     |
+|            7 |         7 |      104 | A     |
+|            8 |         8 |      105 | B     |
+|            9 |         9 |      101 | A     |
+|           10 |        10 |      102 | C     |
++--------------+-----------+----------+-------+
+10 rows in set (0.00 sec)
+
+mysql>  SELECT Name, Major FROM Students WHERE Age > 19;
++--------+------------------+
+| Name   | Major            |
++--------+------------------+
+| Alice  | Data Science     |
+| Bob    | DS               |
+| John   | Computer Science |
+| Arjun  | Computer Science |
+| Priya  | Electronics      |
+| David  | Data Science     |
+| Kiran  | Data Science     |
+| Anjali | Data Science     |
+| Rahul  | Data Science     |
+| Meera  | Data Science     |
++--------+------------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT AVG(Age) AS AvgAge FROM Students;
++---------+
+| AvgAge  |
++---------+
+| 20.8462 |
++---------+
+1 row in set (0.00 sec)
+
+mysql>  SELECT Major, COUNT(*) AS StudentCount FROM Students GROUP BY
+    -> Major HAVING COUNT(*) > 5;
++--------------+--------------+
+| Major        | StudentCount |
++--------------+--------------+
+| Data Science |            7 |
++--------------+--------------+
+1 row in set (0.00 sec)
+
+mysql>  SELECT * FROM Students WHERE Age > 20 AND Major = 'Computer Science';
++-----------+-------+------+------------------+-------+
+| StudentID | Name  | Age  | Major            | Email |
++-----------+-------+------+------------------+-------+
+|         4 | John  |   22 | Computer Science | NULL  |
+|         6 | Arjun |   23 | Computer Science | NULL  |
++-----------+-------+------+------------------+-------+
+2 rows in set (0.00 sec)
+
+mysql> SELECT s.Name, e.Grade, RANK() OVER (ORDER BY e.Grade DESC)
+    -> AS RankInClass FROM Enrollments e JOIN Students s ON e.StudentID = s.StudentID;
++--------+-------+-------------+
+| Name   | Grade | RankInClass |
++--------+-------+-------------+
+| Millie | C     |           1 |
+| Anjali | C     |           1 |
+| Bob    | B     |           3 |
+| John   | B     |           3 |
+| Arjun  | B     |           3 |
+| David  | B     |           3 |
+| Alice  | A     |           7 |
+| Sita   | A     |           7 |
+| Priya  | A     |           7 |
+| Kiran  | A     |           7 |
++--------+-------+-------------+
+10 rows in set (0.01 sec)
+
+mysql> SELECT s.Name, e.Grade, RANK() OVER (ORDER BY e.Grade ASC) AS
+    -> RankInClass FROM Enrollments e JOIN Students s ON e.StudentID = s.StudentID;
++--------+-------+-------------+
+| Name   | Grade | RankInClass |
++--------+-------+-------------+
+| Alice  | A     |           1 |
+| Sita   | A     |           1 |
+| Priya  | A     |           1 |
+| Kiran  | A     |           1 |
+| Bob    | B     |           5 |
+| John   | B     |           5 |
+| Arjun  | B     |           5 |
+| David  | B     |           5 |
+| Millie | C     |           9 |
+| Anjali | C     |           9 |
++--------+-------+-------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT s.Name, c.CourseName
+    ->      FROM Students s
+    ->      INNER JOIN Enrollments e ON s.StudentID = e.StudentID
+    ->      INNER JOIN Courses c ON e.CourseID = c.CourseID;
++--------+--------------------+
+| Name   | CourseName         |
++--------+--------------------+
+| Alice  | Database Systems   |
+| John   | Database Systems   |
+| Kiran  | Database Systems   |
+| Bob    | Machine Learning   |
+| Sita   | Machine Learning   |
+| Anjali | Machine Learning   |
+| Arjun  | Algorithms         |
+| Millie | Electronics Basics |
+| Priya  | Electronics Basics |
+| David  | Statistics         |
++--------+--------------------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT s.Name, c.CourseName
+    ->      FROM Students s
+    ->      LEFT JOIN Enrollments e ON s.StudentID = e.StudentID
+    ->      LEFT JOIN Courses c ON e.CourseID = c.CourseID;
++--------+--------------------+
+| Name   | CourseName         |
++--------+--------------------+
+| Alice  | Database Systems   |
+| Bob    | Machine Learning   |
+| Millie | Electronics Basics |
+| John   | Database Systems   |
+| Sita   | Machine Learning   |
+| Arjun  | Algorithms         |
+| Priya  | Electronics Basics |
+| David  | Statistics         |
+| Kiran  | Database Systems   |
+| Anjali | Machine Learning   |
+| Rahul  | NULL               |
+| Meera  | NULL               |
+| Sam    | NULL               |
++--------+--------------------+
+13 rows in set (0.00 sec)
+
+mysql> SELECT s1.Name AS Student1, s2.Name AS Student2
+    ->     FROM Students s1
+    ->     JOIN Students s2
+    ->     ON s1.Major = s2.Major AND s1.StudentID < s2.StudentID;
++----------+----------+
+| Student1 | Student2 |
++----------+----------+
+| Alice    | Sita     |
+| Alice    | David    |
+| Alice    | Kiran    |
+| Alice    | Anjali   |
+| Alice    | Rahul    |
+| Alice    | Meera    |
+| John     | Arjun    |
+| Sita     | David    |
+| Sita     | Kiran    |
+| Sita     | Anjali   |
+| Sita     | Rahul    |
+| Sita     | Meera    |
+| David    | Kiran    |
+| David    | Anjali   |
+| David    | Rahul    |
+| David    | Meera    |
+| Kiran    | Anjali   |
+| Kiran    | Rahul    |
+| Kiran    | Meera    |
+| Anjali   | Rahul    |
+| Anjali   | Meera    |
+| Rahul    | Meera    |
++----------+----------+
+22 rows in set (0.00 sec)
+
+mysql> SELECT Major, GROUP_CONCAT(Name SEPARATOR ', ') AS Students
+    ->     FROM Students
+    ->     GROUP BY Major;
++------------------+-------------------------------------------------+
+| Major            | Students                                        |
++------------------+-------------------------------------------------+
+| Computer Science | John, Arjun                                     |
+| CS               | Sam                                             |
+| Data Science     | Alice, Sita, David, Kiran, Anjali, Rahul, Meera |
+| DS               | Bob                                             |
+| EC               | Millie                                          |
+| Electronics      | Priya                                           |
++------------------+-------------------------------------------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT Name FROM Students s
+    ->     WHERE EXISTS (
+    ->     SELECT * FROM Enrollments e
+    ->     WHERE e.StudentID = s.StudentID AND e.Grade = 'A');
++-------+
+| Name  |
++-------+
+| Alice |
+| Sita  |
+| Priya |
+| Kiran |
++-------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT Name FROM Students
+    ->      UNION
+    ->      SELECT CourseName FROM Courses;
++--------------------+
+| Name               |
++--------------------+
+| Alice              |
+| Bob                |
+| Millie             |
+| John               |
+| Sita               |
+| Arjun              |
+| Priya              |
+| David              |
+| Kiran              |
+| Anjali             |
+| Rahul              |
+| Meera              |
+| Sam                |
+| Database Systems   |
+| Machine Learning   |
+| Algorithms         |
+| Electronics Basics |
+| Statistics         |
++--------------------+
+18 rows in set (0.00 sec)
+
+mysql> SELECT StudentID
+    ->      FROM Enrollments
+    ->      WHERE StudentID IN (SELECT StudentID FROM Students);
++-----------+
+| StudentID |
++-----------+
+|         1 |
+|         2 |
+|         3 |
+|         4 |
+|         5 |
+|         6 |
+|         7 |
+|         8 |
+|         9 |
+|        10 |
++-----------+
+10 rows in set (0.00 sec)
+
+mysql>  SELECT s.Name, c.CourseName
+    ->     FROM Students s
+    ->     CROSS JOIN Courses c;
++--------+--------------------+
+| Name   | CourseName         |
++--------+--------------------+
+| Alice  | Statistics         |
+| Alice  | Electronics Basics |
+| Alice  | Algorithms         |
+| Alice  | Machine Learning   |
+| Alice  | Database Systems   |
+| Bob    | Statistics         |
+| Bob    | Electronics Basics |
+| Bob    | Algorithms         |
+| Bob    | Machine Learning   |
+| Bob    | Database Systems   |
+| Millie | Statistics         |
+| Millie | Electronics Basics |
+| Millie | Algorithms         |
+| Millie | Machine Learning   |
+| Millie | Database Systems   |
+| John   | Statistics         |
+| John   | Electronics Basics |
+| John   | Algorithms         |
+| John   | Machine Learning   |
+| John   | Database Systems   |
+| Sita   | Statistics         |
+| Sita   | Electronics Basics |
+| Sita   | Algorithms         |
+| Sita   | Machine Learning   |
+| Sita   | Database Systems   |
+| Arjun  | Statistics         |
+| Arjun  | Electronics Basics |
+| Arjun  | Algorithms         |
+| Arjun  | Machine Learning   |
+| Arjun  | Database Systems   |
+| Priya  | Statistics         |
+| Priya  | Electronics Basics |
+| Priya  | Algorithms         |
+| Priya  | Machine Learning   |
+| Priya  | Database Systems   |
+| David  | Statistics         |
+| David  | Electronics Basics |
+| David  | Algorithms         |
+| David  | Machine Learning   |
+| David  | Database Systems   |
+| Kiran  | Statistics         |
+| Kiran  | Electronics Basics |
+| Kiran  | Algorithms         |
+| Kiran  | Machine Learning   |
+| Kiran  | Database Systems   |
+| Anjali | Statistics         |
+| Anjali | Electronics Basics |
+| Anjali | Algorithms         |
+| Anjali | Machine Learning   |
+| Anjali | Database Systems   |
+| Rahul  | Statistics         |
+| Rahul  | Electronics Basics |
+| Rahul  | Algorithms         |
+| Rahul  | Machine Learning   |
+| Rahul  | Database Systems   |
+| Meera  | Statistics         |
+| Meera  | Electronics Basics |
+| Meera  | Algorithms         |
+| Meera  | Machine Learning   |
+| Meera  | Database Systems   |
+| Sam    | Statistics         |
+| Sam    | Electronics Basics |
+| Sam    | Algorithms         |
+| Sam    | Machine Learning   |
+| Sam    | Database Systems   |
++--------+--------------------+
+65 rows in set (0.00 sec)
+
+mysql> SELECT s.Name, c.CourseName, e.Grade
+    ->     FROM Students s
+    ->     JOIN Enrollments e ON s.StudentID = e.StudentID
+    ->     JOIN Courses c ON e.CourseID = c.CourseID
+    ->     WHERE e.Grade = 'A';
++-------+--------------------+-------+
+| Name  | CourseName         | Grade |
++-------+--------------------+-------+
+| Alice | Database Systems   | A     |
+| Sita  | Machine Learning   | A     |
+| Priya | Electronics Basics | A     |
+| Kiran | Database Systems   | A     |
++-------+--------------------+-------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT c.CourseName, COUNT(e.StudentID) AS EnrolledStudents
+    ->      FROM Courses c
+    ->      LEFT JOIN Enrollments e ON c.CourseID = e.CourseID
+    ->      GROUP BY c.CourseID;
++--------------------+------------------+
+| CourseName         | EnrolledStudents |
++--------------------+------------------+
+| Database Systems   |                3 |
+| Machine Learning   |                3 |
+| Algorithms         |                1 |
+| Electronics Basics |                2 |
+| Statistics         |                1 |
++--------------------+------------------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT Major, AVG(Age) AS AvgAge
+    ->      FROM Students
+    ->      GROUP BY Major;
++------------------+---------+
+| Major            | AvgAge  |
++------------------+---------+
+| Data Science     | 20.7143 |
+| DS               | 25.0000 |
+| EC               | 17.0000 |
+| Computer Science | 22.5000 |
+| Electronics      | 21.0000 |
+| CS               | 18.0000 |
++------------------+---------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT s.Name
+    ->     FROM Students s
+    ->     LEFT JOIN Enrollments e ON s.StudentID = e.StudentID
+    ->     WHERE e.StudentID IS NULL;
++-------+
+| Name  |
++-------+
+| Rahul |
+| Meera |
+| Sam   |
++-------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT s1.Name AS Student1, s2.Name AS Student2
+    ->     FROM Students s1
+    ->     JOIN Students s2 ON s1.Major = s2.Major AND s1.StudentID < s2.StudentID;
++----------+----------+
+| Student1 | Student2 |
++----------+----------+
+| Alice    | Sita     |
+| Alice    | David    |
+| Alice    | Kiran    |
+| Alice    | Anjali   |
+| Alice    | Rahul    |
+| Alice    | Meera    |
+| John     | Arjun    |
+| Sita     | David    |
+| Sita     | Kiran    |
+| Sita     | Anjali   |
+| Sita     | Rahul    |
+| Sita     | Meera    |
+| David    | Kiran    |
+| David    | Anjali   |
+| David    | Rahul    |
+| David    | Meera    |
+| Kiran    | Anjali   |
+| Kiran    | Rahul    |
+| Kiran    | Meera    |
+| Anjali   | Rahul    |
+| Anjali   | Meera    |
+| Rahul    | Meera    |
++----------+----------+
+22 rows in set (0.00 sec)
+
+mysql> SELECT Name, Age
+    ->      FROM Students
+    ->      ORDER BY Age DESC
+    ->      LIMIT 3;
++--------+------+
+| Name   | Age  |
++--------+------+
+| Bob    |   25 |
+| Anjali |   23 |
+| Arjun  |   23 |
++--------+------+
+3 rows in set (0.00 sec)
+
+mysql> SELECT Name, Age, RANK() OVER (ORDER BY Age DESC) AS AgeRank FROM Students;
++--------+------+---------+
+| Name   | Age  | AgeRank |
++--------+------+---------+
+| Bob    |   25 |       1 |
+| Arjun  |   23 |       2 |
+| Anjali |   23 |       2 |
+| John   |   22 |       4 |
+| Kiran  |   22 |       4 |
+| Priya  |   21 |       6 |
+| Rahul  |   21 |       6 |
+| Alice  |   20 |       8 |
+| David  |   20 |       8 |
+| Meera  |   20 |       8 |
+| Sita   |   19 |      11 |
+| Sam    |   18 |      12 |
+| Millie |   17 |      13 |
++--------+------+---------+
+13 rows in set (0.00 sec)
+
+mysql> SELECT Major, GROUP_CONCAT(Name ORDER BY Name ASC SEPARATOR
+    -> ', ') AS Students FROM Students GROUP BY Major;
++------------------+-------------------------------------------------+
+| Major            | Students                                        |
++------------------+-------------------------------------------------+
+| Computer Science | Arjun, John                                     |
+| CS               | Sam                                             |
+| Data Science     | Alice, Anjali, David, Kiran, Meera, Rahul, Sita |
+| DS               | Bob                                             |
+| EC               | Millie                                          |
+| Electronics      | Priya                                           |
++------------------+-------------------------------------------------+
+6 rows in set (0.00 sec)
+
+mysql> WITH AvgAge AS (SELECT AVG(Age) AS AgeValue FROM Students)
+    ->      SELECT * FROM Students
+    ->      WHERE Age > (SELECT AgeValue FROM AvgAge);
++-----------+--------+------+------------------+-------+
+| StudentID | Name   | Age  | Major            | Email |
++-----------+--------+------+------------------+-------+
+|         2 | Bob    |   25 | DS               | NULL  |
+|         4 | John   |   22 | Computer Science | NULL  |
+|         6 | Arjun  |   23 | Computer Science | NULL  |
+|         7 | Priya  |   21 | Electronics      | NULL  |
+|         9 | Kiran  |   22 | Data Science     | NULL  |
+|        10 | Anjali |   23 | Data Science     | NULL  |
+|        11 | Rahul  |   21 | Data Science     | NULL  |
++-----------+--------+------+------------------+-------+
+7 rows in set (0.00 sec)
+
+mysql> SELECT s.Name, c.CourseName
+    ->     FROM Students s
+    ->     CROSS JOIN Courses c;
++--------+--------------------+
+| Name   | CourseName         |
++--------+--------------------+
+| Alice  | Statistics         |
+| Alice  | Electronics Basics |
+| Alice  | Algorithms         |
+| Alice  | Machine Learning   |
+| Alice  | Database Systems   |
+| Bob    | Statistics         |
+| Bob    | Electronics Basics |
+| Bob    | Algorithms         |
+| Bob    | Machine Learning   |
+| Bob    | Database Systems   |
+| Millie | Statistics         |
+| Millie | Electronics Basics |
+| Millie | Algorithms         |
+| Millie | Machine Learning   |
+| Millie | Database Systems   |
+| John   | Statistics         |
+| John   | Electronics Basics |
+| John   | Algorithms         |
+| John   | Machine Learning   |
+| John   | Database Systems   |
+| Sita   | Statistics         |
+| Sita   | Electronics Basics |
+| Sita   | Algorithms         |
+| Sita   | Machine Learning   |
+| Sita   | Database Systems   |
+| Arjun  | Statistics         |
+| Arjun  | Electronics Basics |
+| Arjun  | Algorithms         |
+| Arjun  | Machine Learning   |
+| Arjun  | Database Systems   |
+| Priya  | Statistics         |
+| Priya  | Electronics Basics |
+| Priya  | Algorithms         |
+| Priya  | Machine Learning   |
+| Priya  | Database Systems   |
+| David  | Statistics         |
+| David  | Electronics Basics |
+| David  | Algorithms         |
+| David  | Machine Learning   |
+| David  | Database Systems   |
+| Kiran  | Statistics         |
+| Kiran  | Electronics Basics |
+| Kiran  | Algorithms         |
+| Kiran  | Machine Learning   |
+| Kiran  | Database Systems   |
+| Anjali | Statistics         |
+| Anjali | Electronics Basics |
+| Anjali | Algorithms         |
+| Anjali | Machine Learning   |
+| Anjali | Database Systems   |
+| Rahul  | Statistics         |
+| Rahul  | Electronics Basics |
+| Rahul  | Algorithms         |
+| Rahul  | Machine Learning   |
+| Rahul  | Database Systems   |
+| Meera  | Statistics         |
+| Meera  | Electronics Basics |
+| Meera  | Algorithms         |
+| Meera  | Machine Learning   |
+| Meera  | Database Systems   |
+| Sam    | Statistics         |
+| Sam    | Electronics Basics |
+| Sam    | Algorithms         |
+| Sam    | Machine Learning   |
+| Sam    | Database Systems   |
++--------+--------------------+
+65 rows in set (0.00 sec)
+
+mysql> SELECT s1.Name AS Student1, s2.Name AS Student2
+    ->      FROM Students s1
+    ->      JOIN Students s2
+    ->      ON s1.Major = s2.Major
+    ->      AND s1.StudentID <> s2.StudentID;
++----------+----------+
+| Student1 | Student2 |
++----------+----------+
+| Meera    | Alice    |
+| Rahul    | Alice    |
+| Anjali   | Alice    |
+| Kiran    | Alice    |
+| David    | Alice    |
+| Sita     | Alice    |
+| Arjun    | John     |
+| Meera    | Sita     |
+| Rahul    | Sita     |
+| Anjali   | Sita     |
+| Kiran    | Sita     |
+| David    | Sita     |
+| Alice    | Sita     |
+| John     | Arjun    |
+| Meera    | David    |
+| Rahul    | David    |
+| Anjali   | David    |
+| Kiran    | David    |
+| Sita     | David    |
+| Alice    | David    |
+| Meera    | Kiran    |
+| Rahul    | Kiran    |
+| Anjali   | Kiran    |
+| David    | Kiran    |
+| Sita     | Kiran    |
+| Alice    | Kiran    |
+| Meera    | Anjali   |
+| Rahul    | Anjali   |
+| Kiran    | Anjali   |
+| David    | Anjali   |
+| Sita     | Anjali   |
+| Alice    | Anjali   |
+| Meera    | Rahul    |
+| Anjali   | Rahul    |
+| Kiran    | Rahul    |
+| David    | Rahul    |
+| Sita     | Rahul    |
+| Alice    | Rahul    |
+| Rahul    | Meera    |
+| Anjali   | Meera    |
+| Kiran    | Meera    |
+| David    | Meera    |
+| Sita     | Meera    |
+| Alice    | Meera    |
++----------+----------+
+44 rows in set (0.00 sec)
+
+mysql> SELECT s1.Name AS Student1, s2.Name AS Student2
+    ->      FROM Students s1
+    ->      JOIN Students s2
+    ->      ON s1.Major = s2.Major
+    ->      AND s1.StudentID < s2.StudentID;
++----------+----------+
+| Student1 | Student2 |
++----------+----------+
+| Alice    | Sita     |
+| Alice    | David    |
+| Alice    | Kiran    |
+| Alice    | Anjali   |
+| Alice    | Rahul    |
+| Alice    | Meera    |
+| John     | Arjun    |
+| Sita     | David    |
+| Sita     | Kiran    |
+| Sita     | Anjali   |
+| Sita     | Rahul    |
+| Sita     | Meera    |
+| David    | Kiran    |
+| David    | Anjali   |
+| David    | Rahul    |
+| David    | Meera    |
+| Kiran    | Anjali   |
+| Kiran    | Rahul    |
+| Kiran    | Meera    |
+| Anjali   | Rahul    |
+| Anjali   | Meera    |
+| Rahul    | Meera    |
++----------+----------+
+22 rows in set (0.00 sec)
+
+mysql>  SELECT Major, GROUP_CONCAT(Name, ', ') AS Students
+    ->      FROM Students
+    ->      GROUP BY Major;
++------------------+---------------------------------------------------------+
+| Major            | Students                                                |
++------------------+---------------------------------------------------------+
+| Computer Science | John, ,Arjun,                                           |
+| CS               | Sam,                                                    |
+| Data Science     | Alice, ,Sita, ,David, ,Kiran, ,Anjali, ,Rahul, ,Meera,  |
+| DS               | Bob,                                                    |
+| EC               | Millie,                                                 |
+| Electronics      | Priya,                                                  |
++------------------+---------------------------------------------------------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT Name FROM Students
+    -> WHERE Age > (SELECT AVG(Age) FROM Students);
++--------+
+| Name   |
++--------+
+| Bob    |
+| John   |
+| Arjun  |
+| Priya  |
+| Kiran  |
+| Anjali |
+| Rahul  |
++--------+
+7 rows in set (0.00 sec)
+
+mysql> SELECT Name FROM Students s WHERE EXISTS (
+    -> SELECT * FROM Enrollments e
+    -> WHERE e.StudentID = s.StudentID AND e.Grade = 'A'
+    ->  );
++-------+
+| Name  |
++-------+
+| Alice |
+| Sita  |
+| Priya |
+| Kiran |
++-------+
+4 rows in set (0.00 sec)
+
+mysql> SELECT Major, AvgAge
+    -> FROM (SELECT Major, AVG(Age) AS AvgAge FROM Students GROUP BY Major) t;
++------------------+---------+
+| Major            | AvgAge  |
++------------------+---------+
+| Data Science     | 20.7143 |
+| DS               | 25.0000 |
+| EC               | 17.0000 |
+| Computer Science | 22.5000 |
+| Electronics      | 21.0000 |
+| CS               | 18.0000 |
++------------------+---------+
+6 rows in set (0.00 sec)
+
+mysql>  SELECT Name FROM Students
+    ->  UNION
+    ->  SELECT CourseName FROM Courses;
++--------------------+
+| Name               |
++--------------------+
+| Alice              |
+| Bob                |
+| Millie             |
+| John               |
+| Sita               |
+| Arjun              |
+| Priya              |
+| David              |
+| Kiran              |
+| Anjali             |
+| Rahul              |
+| Meera              |
+| Sam                |
+| Database Systems   |
+| Machine Learning   |
+| Algorithms         |
+| Electronics Basics |
+| Statistics         |
++--------------------+
+18 rows in set (0.00 sec)
+
+mysql> SELECT StudentID FROM Enrollments
+    ->  INTERSECT
+    -> SELECT StudentID FROM Students;
++-----------+
+| StudentID |
++-----------+
+|         1 |
+|         2 |
+|         3 |
+|         4 |
+|         5 |
+|         6 |
+|         7 |
+|         8 |
+|         9 |
+|        10 |
++-----------+
+10 rows in set (0.00 sec)
+
+mysql> SELECT StudentID FROM Students
+    ->  EXCEPT
+    -> SELECT StudentID FROM Enrollments;
++-----------+
+| StudentID |
++-----------+
+|        11 |
+|        12 |
+|        21 |
++-----------+
+3 rows in set (0.00 sec)
+
+mysql> ALTER TABLE Students ADD CONSTRAINT AgeCheck CHECK (Age >= 17);
+Query OK, 13 rows affected (0.07 sec)
+Records: 13  Duplicates: 0  Warnings: 0
+
+mysql>  ALTER TABLE Students DROP CONSTRAINT AgeCheck;
+Query OK, 0 rows affected (0.02 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql> BEGIN;
+Query OK, 0 rows affected (0.00 sec)
+
+mysql> INSERT INTO Enrollments VALUES (101, 1, 101, 'A');
+Query OK, 1 row affected (0.00 sec)
+
+mysql> UPDATE Students SET Major = 'AI' WHERE StudentID = 1;
+Query OK, 1 row affected (0.00 sec)
+Rows matched: 1  Changed: 1  Warnings: 0
+
+mysql> COMMIT;
+Query OK, 0 rows affected (0.01 sec)
+
+mysql> CREATE INDEX idx_student_major ON Students(Major);
+Query OK, 0 rows affected (0.05 sec)
+Records: 0  Duplicates: 0  Warnings: 0
+
+mysql>  SELECT * FROM Students
+    ->      WHERE Major = 'Data Science';
++-----------+--------+------+--------------+-------+
+| StudentID | Name   | Age  | Major        | Email |
++-----------+--------+------+--------------+-------+
+|         5 | Sita   |   19 | Data Science | NULL  |
+|         8 | David  |   20 | Data Science | NULL  |
+|         9 | Kiran  |   22 | Data Science | NULL  |
+|        10 | Anjali |   23 | Data Science | NULL  |
+|        11 | Rahul  |   21 | Data Science | NULL  |
+|        12 | Meera  |   20 | Data Science | NULL  |
++-----------+--------+------+--------------+-------+
+6 rows in set (0.00 sec)
+
+mysql> SELECT Name, Age
+    ->      FROM Students;
++--------+------+
+| Name   | Age  |
++--------+------+
+| Alice  |   20 |
+| Bob    |   25 |
+| Millie |   17 |
+| John   |   22 |
+| Sita   |   19 |
+| Arjun  |   23 |
+| Priya  |   21 |
+| David  |   20 |
+| Kiran  |   22 |
+| Anjali |   23 |
+| Rahul  |   21 |
+| Meera  |   20 |
+| Sam    |   18 |
++--------+------+
+13 rows in set (0.00 sec)
+
+mysql>  SELECT *
+    ->     FROM Students
+    ->     WHERE Age > 20;
++-----------+--------+------+------------------+-------+
+| StudentID | Name   | Age  | Major            | Email |
++-----------+--------+------+------------------+-------+
+|         2 | Bob    |   25 | DS               | NULL  |
+|         4 | John   |   22 | Computer Science | NULL  |
+|         6 | Arjun  |   23 | Computer Science | NULL  |
+|         7 | Priya  |   21 | Electronics      | NULL  |
+|         9 | Kiran  |   22 | Data Science     | NULL  |
+|        10 | Anjali |   23 | Data Science     | NULL  |
+|        11 | Rahul  |   21 | Data Science     | NULL  |
++-----------+--------+------+------------------+-------+
+7 rows in set (0.00 sec)
+
+mysql> SELECT Major, COUNT(*)
+    ->     FROM Students
+    ->     GROUP BY Major;
++------------------+----------+
+| Major            | COUNT(*) |
++------------------+----------+
+| AI               |        1 |
+| Computer Science |        2 |
+| CS               |        1 |
+| Data Science     |        6 |
+| DS               |        1 |
+| EC               |        1 |
+| Electronics      |        1 |
++------------------+----------+
+7 rows in set (0.00 sec)
+
+mysql> SELECT Major, COUNT(*)
+    ->      FROM Students
+    ->      GROUP BY Major
+    ->      HAVING COUNT(*) > 5;
++--------------+----------+
+| Major        | COUNT(*) |
++--------------+----------+
+| Data Science |        6 |
++--------------+----------+
+1 row in set (0.00 sec)
+
+mysql> SELECT Name, Age
+    ->     FROM Students
+    ->     ORDER BY Age DESC;
++--------+------+
+| Name   | Age  |
++--------+------+
+| Bob    |   25 |
+| Arjun  |   23 |
+| Anjali |   23 |
+| John   |   22 |
+| Kiran  |   22 |
+| Priya  |   21 |
+| Rahul  |   21 |
+| Alice  |   20 |
+| David  |   20 |
+| Meera  |   20 |
+| Sita   |   19 |
+| Sam    |   18 |
+| Millie |   17 |
++--------+------+
+13 rows in set (0.00 sec)
+
+mysql> SELECT Name, Age
+    ->      FROM Students
+    ->      ORDER BY Age DESC, Name ASC;
++--------+------+
+| Name   | Age  |
++--------+------+
+| Bob    |   25 |
+| Anjali |   23 |
+| Arjun  |   23 |
+| John   |   22 |
+| Kiran  |   22 |
+| Priya  |   21 |
+| Rahul  |   21 |
+| Alice  |   20 |
+| David  |   20 |
+| Meera  |   20 |
+| Sita   |   19 |
+| Sam    |   18 |
+| Millie |   17 |
++--------+------+
+13 rows in set (0.00 sec)
+
+mysql>  SELECT * FROM Students LIMIT 5;
++-----------+--------+------+------------------+-------+
+| StudentID | Name   | Age  | Major            | Email |
++-----------+--------+------+------------------+-------+
+|         1 | Alice  |   20 | AI               | NULL  |
+|         2 | Bob    |   25 | DS               | NULL  |
+|         3 | Millie |   17 | EC               | NULL  |
+|         4 | John   |   22 | Computer Science | NULL  |
+|         5 | Sita   |   19 | Data Science     | NULL  |
++-----------+--------+------+------------------+-------+
+5 rows in set (0.00 sec)
+
+mysql> SELECT s.Name, c.CourseName
+    ->  FROM Students s
+    ->  INNER JOIN Enrollments e ON s.StudentID = e.StudentID
+    ->  INNER JOIN Courses c ON e.CourseID = c.CourseID;
++--------+--------------------+
+| Name   | CourseName         |
++--------+--------------------+
+| Alice  | Database Systems   |
+| John   | Database Systems   |
+| Kiran  | Database Systems   |
+| Alice  | Database Systems   |
+| Bob    | Machine Learning   |
+| Sita   | Machine Learning   |
+| Anjali | Machine Learning   |
+| Arjun  | Algorithms         |
+| Millie | Electronics Basics |
+| Priya  | Electronics Basics |
+| David  | Statistics         |
++--------+--------------------+
+11 rows in set (0.00 sec)
+
+mysql>  SELECT StudentID FROM Students
+    ->  UNION
+    ->  SELECT StudentID FROM Enrollments;
++-----------+
+| StudentID |
++-----------+
+|         1 |
+|         4 |
+|         6 |
+|        21 |
+|         5 |
+|         8 |
+|         9 |
+|        10 |
+|        11 |
+|        12 |
+|         2 |
+|         3 |
+|         7 |
++-----------+
+13 rows in set (0.00 sec)
+
+mysql>  WITH AvgAge AS (
+    ->    SELECT AVG(Age) AS AgeValue FROM Students
+    ->  )
+    ->  SELECT * FROM Students WHERE Age > (SELECT AgeValue FROM AvgAge);
++-----------+--------+------+------------------+-------+
+| StudentID | Name   | Age  | Major            | Email |
++-----------+--------+------+------------------+-------+
+|         2 | Bob    |   25 | DS               | NULL  |
+|         4 | John   |   22 | Computer Science | NULL  |
+|         6 | Arjun  |   23 | Computer Science | NULL  |
+|         7 | Priya  |   21 | Electronics      | NULL  |
+|         9 | Kiran  |   22 | Data Science     | NULL  |
+|        10 | Anjali |   23 | Data Science     | NULL  |
+|        11 | Rahul  |   21 | Data Science     | NULL  |
++-----------+--------+------+------------------+-------+
+7 rows in set (0.00 sec)
